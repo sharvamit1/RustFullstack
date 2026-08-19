@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "Deluxe Product 1",
+    "price": 199.0
+  },
+  {
+    "id": 2,
+    "title": "Standard Title 2",
+    "price": 99.0
+  },
+  {
+    "id": 3,
+    "title": "Premium Product 3",
+    "price": 499.0
+  },
+  {
+    "id": 4,
+    "title": "Ultra Gaming Console",
+    "price": 599.0
+  }
+]

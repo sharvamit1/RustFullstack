@@ -1,0 +1,70 @@
+syntax = "proto3";
+package courses;
+
+service CourseService {
+  rpc GetCourses (FilterCoursesRequest) returns (CoursesResponse);
+  rpc CreateCourse (CreateCourseRequest) returns (CourseModel);
+  rpc UpdateCourse (UpdateCourseRequest) returns (CourseModel);
+  rpc DeleteCourse (DeleteCourseRequest) returns (DeleteCourseResponse);
+}
+
+enum PublishedStatus {
+  PUBLISHED_STATUS_UNSPECIFIED = 0;
+  YES = 1;
+  NO = 2;
+}
+
+message PriceRangeInput {
+  optional float min = 1;
+  optional float max = 2;
+}
+
+enum SortStrategy {
+  ID_ASC = 0;
+  ID_DESC = 1;
+  TITLE_ASC = 2;
+  TITLE_DESC = 3;
+  PRICE_ASC = 4;
+  PRICE_DESC = 5;
+}
+
+message FilterCoursesRequest {
+  repeated int32 ids = 1;
+  optional string title = 2;
+  optional PublishedStatus published = 3;
+  optional PriceRangeInput price_range = 4;
+  optional SortStrategy sort = 5;
+}
+
+message CreateCourseRequest {
+  int32 id = 1;
+  string title = 2;
+  PublishedStatus published = 3;
+  float price = 4;
+}
+
+message UpdateCourseRequest {
+  int32 id = 1;
+  optional string title = 2;
+  optional PublishedStatus published = 3;
+  optional float price = 4;
+}
+
+message DeleteCourseRequest {
+  int32 id = 1;
+}
+
+message DeleteCourseResponse {
+  bool success = 1;
+}
+
+message CourseModel {
+  int32 id = 1;
+  string title = 2;
+  PublishedStatus published = 3;
+  float price = 4;
+}
+
+message CoursesResponse {
+  repeated CourseModel courses = 1;
+}

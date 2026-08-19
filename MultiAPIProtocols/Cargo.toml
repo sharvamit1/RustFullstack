@@ -1,0 +1,22 @@
+[package]
+name = "MultiAPIProtocols"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"
+async-graphql = "7.0"
+async-graphql-axum = "7.0"
+tokio = { version = "1.40", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+poem = "3.1"
+async-graphql-poem = "7.0"
+tonic = "0.13"
+prost = "0.13"
+tower = "0.5"
+tokio-stream = "0.1"
+tower-http = { version = "0.7", features = ["cors"] }
+
+[build-dependencies]
+tonic-build = "0.13"
