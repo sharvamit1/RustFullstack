@@ -1,4 +1,4 @@
-# Rust Fullstack Expert
+# Rust Fullstack Expertise
 
 ## MultiCloudFullstack
 
